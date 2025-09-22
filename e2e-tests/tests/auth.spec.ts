@@ -1,0 +1,45 @@
+/** @format */
+
+import {expect, test} from "@playwright/test";
+
+const UI_URL = "http://localhost:5173/";
+
+test("should allow the user to sign in", async ({page}) => {
+	await page.goto(UI_URL);
+
+	await page.getByRole("link", {name: "login"}).click();
+
+	await page.locator("[name=email]").fill("mohamed1192000@gmail.com");
+	await page.locator("[name=password]").fill("1192000");
+	await page.getByRole("button", {name: "Sign In"}).click();
+	await expect(page.getByText("Signin successful!")).toBeVisible();
+	await expect(page.getByRole("link", {name: "My Bookings"})).toBeVisible();
+	await expect(page.getByRole("link", {name: "My Hotels"})).toBeVisible();
+	await expect(page.getByRole("button", {name: "Sign out"})).toBeVisible();
+});
+
+test("should allow the user to register", async ({page}) => {
+	const testEmail = `mohamed${
+		Math.floor(Math.random() * 9000) + 1000
+	}@gmail.com`;
+	await page.goto(UI_URL);
+
+	await page.getByRole("link", {name: "Login"}).click();
+	await page.getByRole("link", {name: "Create a new account here."}).click();
+	await expect(
+		page.getByRole("heading", {name: "Create An Account"}),
+	).toBeVisible();
+
+	await page.locator("[name=firstName]").fill("mohamed");
+	await page.locator("[name=lastName]").fill("elghareny");
+	await page.locator("[name=email]").fill(testEmail);
+	await page.locator("[name=password]").fill("1192000");
+	await page.locator("[name=confirmPassword]").fill("1192000");
+
+	await page.getByRole("button", {name: "Create Account"}).click();
+
+	await expect(page.getByText("Registration successful!")).toBeVisible();
+	await expect(page.getByRole("link", {name: "My Bookings"})).toBeVisible();
+	await expect(page.getByRole("link", {name: "My Hotels"})).toBeVisible();
+	await expect(page.getByRole("button", {name: "Sign out"})).toBeVisible();
+});
