@@ -1,12 +1,20 @@
 /** @format */
 
-import {Route, BrowserRouter as Router, Routes} from "react-router-dom";
+import {
+	Navigate,
+	Route,
+	BrowserRouter as Router,
+	Routes,
+} from "react-router-dom";
 import "./App.css";
+import {useAppContext} from "./context/AppContext";
 import Layout from "./layouts/Layout";
+import AddHotel from "./pages/AddHotel";
 import Register from "./pages/Register";
 import Signin from "./pages/Signin";
 
 function App() {
+	const {isLoggedIn} = useAppContext();
 	return (
 		<Router>
 			<Routes>
@@ -33,6 +41,20 @@ function App() {
 							<Signin />
 						</Layout>
 					}
+				/>
+				{isLoggedIn && (
+					<Route
+						path='/add-hotel'
+						element={
+							<Layout>
+								<AddHotel />
+							</Layout>
+						}
+					/>
+				)}
+				<Route
+					path='*'
+					element={<Navigate to='/' />}
 				/>
 			</Routes>
 		</Router>

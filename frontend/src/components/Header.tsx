@@ -7,7 +7,7 @@ import {Button} from "./ui/button";
 const Header = () => {
 	const {isLoggedIn} = useAppContext();
 	return (
-		<div className='fixed inset-0 border-b py-2 w-full backdrop-blur-md bg-background/60 z-50 h-16 flex items-center'>
+		<div className='fixed left-0 top-0 border-b py-2 w-screen backdrop-blur-md bg-background/60 z-50 h-16 flex items-center'>
 			<div className='container mx-auto flex justify-between'>
 				<span className='text-2xl text-light font-bold tracking-tight'>
 					<Link to={"/"}>MernHolidays.com</Link>
