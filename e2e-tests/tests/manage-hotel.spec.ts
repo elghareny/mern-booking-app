@@ -40,3 +40,9 @@ test("should allow user to add hotel", async ({page}) => {
 	await page.getByRole("button", {name: "Save"}).click();
 	// await expect(page.getByText("Hotel Created Successfully!")).toBeVisible();
 });
+
+test("should display hotels", async ({page}) => {
+	page.goto(`${UI_URL}my-hotels`);
+	await expect(page.getByText("mohamed said")).toBeVisible();
+	await expect(page.getByText("mmmmmmmmmm")).toBeVisible();
+});

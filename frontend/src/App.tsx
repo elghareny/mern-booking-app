@@ -10,6 +10,7 @@ import "./App.css";
 import {useAppContext} from "./context/AppContext";
 import Layout from "./layouts/Layout";
 import AddHotel from "./pages/AddHotel";
+import MyHotels from "./pages/MyHotels";
 import Register from "./pages/Register";
 import Signin from "./pages/Signin";
 
@@ -43,14 +44,24 @@ function App() {
 					}
 				/>
 				{isLoggedIn && (
-					<Route
-						path='/add-hotel'
-						element={
-							<Layout>
-								<AddHotel />
-							</Layout>
-						}
-					/>
+					<>
+						<Route
+							path='/add-hotel'
+							element={
+								<Layout>
+									<AddHotel />
+								</Layout>
+							}
+						/>
+						<Route
+							path='/my-hotels'
+							element={
+								<Layout>
+									<MyHotels />
+								</Layout>
+							}
+						/>
+					</>
 				)}
 				<Route
 					path='*'

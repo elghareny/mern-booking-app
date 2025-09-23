@@ -17,10 +17,7 @@ type props = {
 };
 const ManageHotelForm = ({onSave, setIsLoading, isLoading}: props) => {
 	const formMethods = useForm<THotel>();
-	const {
-		handleSubmit,
-		formState: {errors},
-	} = formMethods;
+	const {handleSubmit} = formMethods;
 
 	const onSubmit = handleSubmit((data: THotel) => {
 		setIsLoading(true);
@@ -68,7 +65,6 @@ const ManageHotelForm = ({onSave, setIsLoading, isLoading}: props) => {
 					Save
 				</Button>
 			</form>
-			<span>{errors && `Error from server ${errors.starRating}`}</span>
 		</FormProvider>
 	);
 };
