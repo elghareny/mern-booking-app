@@ -1,7 +1,8 @@
 /** @format */
 
 import {Button} from "@/components/ui/button";
-import type {THotel} from "@/types/hotel";
+import type {TDetailsHotel, THotel} from "@/types/hotel";
+import {useEffect} from "react";
 import {FormProvider, useForm} from "react-hook-form";
 import spinner from "../../assets/svg/spinner.svg";
 import DetailsSection from "./DetailsSection";
@@ -14,14 +15,18 @@ type props = {
 	onSave: (hotelFormData: FormData) => void;
 	setIsLoading: (isLoading: boolean) => void;
 	isLoading: boolean;
+	hotel?: TDetailsHotel;
 };
-const ManageHotelForm = ({onSave, setIsLoading, isLoading}: props) => {
+const ManageHotelForm = ({onSave, setIsLoading, isLoading, hotel}: props) => {
 	const formMethods = useForm<THotel>();
-	const {handleSubmit} = formMethods;
+	const {handleSubmit, reset} = formMethods;
 
 	const onSubmit = handleSubmit((data: THotel) => {
 		setIsLoading(true);
 		const formData = new FormData();
+		if (hotel) {
+			formData.append("hotelId", hotel._id);
+		}
 		formData.append("name", data.name);
 		formData.append("city", data.city);
 		formData.append("country", data.country);
@@ -36,12 +41,22 @@ const ManageHotelForm = ({onSave, setIsLoading, isLoading}: props) => {
 			formData.append(`facilities[${index}]`, facility);
 		});
 
+		if (data.imageUrls) {
+			data.imageUrls.forEach((url, index) => {
+				formData.append(`imageUrls[${index}]`, url);
+			});
+		}
+
 		Array.from(data.imageFiles).forEach((file) => {
 			formData.append(`imageFiles`, file);
 		});
 
 		onSave(formData);
 	});
+
+	useEffect(() => {
+		reset(hotel);
+	}, [hotel, reset]);
 	return (
 		<FormProvider {...formMethods}>
 			<form

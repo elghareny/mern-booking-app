@@ -10,6 +10,7 @@ import "./App.css";
 import {useAppContext} from "./context/AppContext";
 import Layout from "./layouts/Layout";
 import AddHotel from "./pages/AddHotel";
+import EditHotel from "./pages/EditHotel";
 import MyHotels from "./pages/MyHotels";
 import Register from "./pages/Register";
 import Signin from "./pages/Signin";
@@ -50,6 +51,14 @@ function App() {
 							element={
 								<Layout>
 									<AddHotel />
+								</Layout>
+							}
+						/>
+						<Route
+							path='/edit-hotel/:hotelId'
+							element={
+								<Layout>
+									<EditHotel />
 								</Layout>
 							}
 						/>
