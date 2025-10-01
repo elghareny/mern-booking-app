@@ -6,6 +6,7 @@ import {createRoot} from "react-dom/client";
 import {Toaster} from "sonner";
 import App from "./App.tsx";
 import {AppContextProvider} from "./context/AppContext.tsx";
+import {SearchContextProvider} from "./context/SearchContext.tsx";
 import "./index.css";
 
 const queryClient = new QueryClient({
@@ -21,7 +22,9 @@ createRoot(document.getElementById("root")!).render(
 		<QueryClientProvider client={queryClient}>
 			<AppContextProvider>
 				<Toaster />
-				<App />
+				<SearchContextProvider>
+					<App />
+				</SearchContextProvider>
 			</AppContextProvider>
 		</QueryClientProvider>
 	</StrictMode>,

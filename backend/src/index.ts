@@ -8,6 +8,7 @@ import express from "express";
 import mongoose from "mongoose";
 import path from "path";
 import authRoutes from "./routes/auth";
+import hotelRoutes from "./routes/hotels";
 import myHotelRoutes from "./routes/my-hotels";
 import userRoutes from "./routes/users";
 
@@ -37,6 +38,7 @@ app.use(express.static(path.join(__dirname, "../../frontend/dist")));
 app.use("/api/users", userRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/my-hotels", myHotelRoutes);
+app.use("/api/hotels", hotelRoutes);
 
 // app.get("*", (req, res) => {
 // 	res.sendFile(path.join(__dirname, "../../frontend/dist/index.html"));

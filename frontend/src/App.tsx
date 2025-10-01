@@ -13,6 +13,7 @@ import AddHotel from "./pages/AddHotel";
 import EditHotel from "./pages/EditHotel";
 import MyHotels from "./pages/MyHotels";
 import Register from "./pages/Register";
+import Search from "./pages/Search";
 import Signin from "./pages/Signin";
 
 function App() {
@@ -25,6 +26,14 @@ function App() {
 					element={
 						<Layout>
 							<h1>Home Page</h1>
+						</Layout>
+					}
+				/>
+				<Route
+					path='/search'
+					element={
+						<Layout>
+							<Search />
 						</Layout>
 					}
 				/>

@@ -31,3 +31,26 @@ export type TDetailsHotel = {
 	imageUrls: string[];
 	lastUpdated: Date;
 };
+
+export type TSearchHotels = {
+	data: TDetailsHotel[];
+	pagination: {
+		total: number;
+		page: number;
+		pages: number;
+	};
+};
+
+export type TSearchParams = {
+	destination?: string;
+	checkIn?: string;
+	checkOut?: string;
+	adultCount?: string;
+	childCount?: string;
+	page?: string;
+	facilities?: string[];
+	types?: string[];
+	stars?: string[];
+	maxPrice?: string;
+	sortOptions?: string;
+};
