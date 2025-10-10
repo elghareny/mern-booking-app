@@ -5,7 +5,8 @@ import express, {Request, Response} from "express";
 import {body} from "express-validator";
 import multer from "multer";
 import verifyToken from "../middleware/auth";
-import Hotel, {THotel} from "../models/hotel";
+import Hotel from "../models/hotel";
+import {THotel} from "../shared/types";
 
 const router = express.Router();
 const storage = multer.memoryStorage();

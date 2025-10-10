@@ -9,7 +9,7 @@ import {useMutation, useQueryClient} from "@tanstack/react-query";
 import {Eye, EyeClosed} from "lucide-react";
 import {useState} from "react";
 import {useForm} from "react-hook-form";
-import {Link, useNavigate} from "react-router-dom";
+import {Link, useLocation, useNavigate} from "react-router-dom";
 import * as apiClient from "../api/api-client";
 import spinner from "../assets/svg/spinner.svg";
 
@@ -19,6 +19,7 @@ const inputsDetails: {label: string; name: keyof TSigninFormData}[] = [
 ];
 
 const Signin = () => {
+	const location = useLocation();
 	const queryClient = useQueryClient();
 	const {showToast} = useAppContext();
 	const {
@@ -38,7 +39,7 @@ const Signin = () => {
 			});
 			showToast({message: "Signin successful!", type: "SUCCESS"});
 			setLoading(false);
-			navigate("/");
+			navigate(location.state?.from?.pathname || "/");
 		},
 		onError: (error: Error) => {
 			showToast({

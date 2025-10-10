@@ -25,7 +25,8 @@
     "jsonwebtoken": "^9.0.2",
     "mongodb": "^6.19.0",
     "mongoose": "^8.18.1",
-    "multer": "^2.0.2"
+    "multer": "^2.0.2",
+    "stripe": "^19.1.0"
   },
   "devDependencies": {
     "@types/cookie-parser": "^1.4.9",

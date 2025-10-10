@@ -1,8 +1,18 @@
 /** @format */
 
-import type {TRegisterFormData, TSigninFormData} from "@/types/user";
+import type {TRegisterFormData, TSigninFormData, TUser} from "@/types/user";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "";
+
+export const fetchCurrentUser = async (): Promise<TUser> => {
+	const response = await fetch(`${API_BASE_URL}/api/users/me`, {
+		credentials: "include",
+	});
+	if (!response.ok) {
+		throw new Error("Failed to fetch current user");
+	}
+	return response.json();
+};
 
 export const SignIn = async (formData: TSigninFormData) => {
 	const response = await fetch(`${API_BASE_URL}/api/auth/login`, {

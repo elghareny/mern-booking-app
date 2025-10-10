@@ -30,6 +30,20 @@ export type TDetailsHotel = {
 	starRating: number;
 	imageUrls: string[];
 	lastUpdated: Date;
+	bookings: TBooking[];
+};
+
+export type TBooking = {
+	_id: string;
+	userId: string;
+	firstName: string;
+	lastName: string;
+	email: string;
+	checkIn: Date;
+	checkOut: Date;
+	adultCount: number;
+	childCount: number;
+	totalCost: number;
 };
 
 export type TSearchHotels = {
@@ -53,4 +67,10 @@ export type TSearchParams = {
 	stars?: string[];
 	maxPrice?: string;
 	sortOptions?: string;
+};
+
+export type TPaymentIntentResponse = {
+	paymentIntentId: string;
+	clientSecret: string;
+	totalCost: number;
 };

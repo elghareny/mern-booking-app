@@ -2,16 +2,7 @@
 
 import bcrypt from "bcryptjs";
 import mongoose from "mongoose";
-
-export type TUser = {
-	_id: string;
-	email: string;
-	password: string;
-	firstName: string;
-	lastName: string;
-	createdAt: Date;
-	updatedAt: Date;
-};
+import {TUser} from "../shared/types";
 
 const userSchema = new mongoose.Schema({
 	email: {type: String, required: true, unique: true},

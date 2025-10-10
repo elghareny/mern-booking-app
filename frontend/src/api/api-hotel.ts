@@ -1,6 +1,12 @@
 /** @format */
 
-import type {TDetailsHotel, TSearchHotels, TSearchParams} from "@/types/hotel";
+import type {BookingFormData} from "@/forms/BookingForm/BookingForm";
+import type {
+	TDetailsHotel,
+	TPaymentIntentResponse,
+	TSearchHotels,
+	TSearchParams,
+} from "@/types/hotel";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "";
 
@@ -83,4 +89,54 @@ export const searchHotels = async (
 		throw new Error("Failed to search hotels");
 	}
 	return response.json();
+};
+
+export const fetchHotelById = async (
+	hotelId: string,
+): Promise<TDetailsHotel> => {
+	const response = await fetch(`${API_BASE_URL}/api/hotels/${hotelId}`);
+	if (!response.ok) {
+		throw new Error("Failed to fetch hotel");
+	}
+	return response.json();
+};
+
+export const createPaymentIntent = async (
+	hotelId: string,
+	numberOfNights: string,
+): Promise<TPaymentIntentResponse> => {
+	const response = await fetch(
+		`${API_BASE_URL}/api/hotels/${hotelId}/bookings/payment-intent`,
+		{
+			method: "POST",
+			credentials: "include",
+			headers: {
+				"Content-Type": "application/json",
+			},
+			body: JSON.stringify({hotelId, numberOfNights}),
+		},
+	);
+
+	if (!response.ok) {
+		throw new Error("Failed to create payment intent");
+	}
+	return response.json();
+};
+
+export const createRoomBooking = async (formData: BookingFormData) => {
+	const response = await fetch(
+		`${API_BASE_URL}/api/hotels/${formData.hotelId}/bookings`,
+		{
+			method: "POST",
+			credentials: "include",
+			headers: {
+				"Content-Type": "application/json",
+			},
+			body: JSON.stringify(formData),
+		},
+	);
+
+	if (!response.ok) {
+		throw new Error("Failed to create room booking");
+	}
 };
