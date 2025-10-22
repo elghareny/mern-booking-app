@@ -13,6 +13,8 @@ import AddHotel from "./pages/AddHotel";
 import Booking from "./pages/Booking";
 import Detail from "./pages/Detail";
 import EditHotel from "./pages/EditHotel";
+import HomePage from "./pages/HomePage";
+import MyBookings from "./pages/MyBookings";
 import MyHotels from "./pages/MyHotels";
 import Register from "./pages/Register";
 import Search from "./pages/Search";
@@ -27,7 +29,7 @@ function App() {
 					path='/'
 					element={
 						<Layout>
-							<h1>Home Page</h1>
+							<HomePage />
 						</Layout>
 					}
 				/>
@@ -94,6 +96,14 @@ function App() {
 							element={
 								<Layout>
 									<MyHotels />
+								</Layout>
+							}
+						/>
+						<Route
+							path='/my-bookings'
+							element={
+								<Layout>
+									<MyBookings />
 								</Layout>
 							}
 						/>

@@ -91,6 +91,14 @@ export const searchHotels = async (
 	return response.json();
 };
 
+export const fetchHotels = async (): Promise<TDetailsHotel[]> => {
+	const response = await fetch(`${API_BASE_URL}/api/hotels`);
+	if (!response.ok) {
+		throw new Error("Error fetching hotels");
+	}
+	return response.json();
+};
+
 export const fetchHotelById = async (
 	hotelId: string,
 ): Promise<TDetailsHotel> => {
@@ -139,4 +147,16 @@ export const createRoomBooking = async (formData: BookingFormData) => {
 	if (!response.ok) {
 		throw new Error("Failed to create room booking");
 	}
+};
+
+export const fetchMyBookings = async (): Promise<TDetailsHotel[]> => {
+	const response = await fetch(`${API_BASE_URL}/api/my-bookings`, {
+		credentials: "include",
+	});
+
+	if (!response.ok) {
+		throw new Error("Unable to fetch bookings");
+	}
+
+	return response.json();
 };
